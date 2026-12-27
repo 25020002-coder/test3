@@ -3,15 +3,163 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dự án Web của tôi</title>
+  <title>Ôn tập & Kiểm tra Giải Tích 1</title>
+  <script>
+    /* Đặt giao diện Sáng/Tối trước khi vẽ trang để không bị nháy màu */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("gt1-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Literata:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <main class="container">
-    <h1>Văn phòng 3 AI đã sẵn sàng!</h1>
-    <p id="status">Bấm nút bên dưới để kiểm tra file JavaScript.</p>
-    <button id="test-btn">Kiểm tra hoạt động</button>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <h1>Giải Tích 1</h1>
+        <p class="subtitle">Ôn tập và kiểm tra 285 câu theo 21 dạng bài</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="formula-btn" aria-haspopup="dialog">Bảng công thức</button>
+        <button type="button" class="btn" id="theme-btn">Chế độ tối</button>
+      </div>
+    </div>
+    <nav class="wrap tabs" role="tablist" aria-label="Chức năng chính">
+      <button type="button" role="tab" id="tab-theory" data-tab="theory" aria-controls="panel-theory">Lý thuyết</button>
+      <button type="button" role="tab" id="tab-practice" data-tab="practice" aria-controls="panel-practice">Luyện tập</button>
+      <button type="button" role="tab" id="tab-exam" data-tab="exam" aria-controls="panel-exam">Phòng Kiểm tra</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="panel-theory" class="panel" role="tabpanel" aria-labelledby="tab-theory">
+      <h2>Lý thuyết trọng tâm</h2>
+      <div class="chips" id="part-chips" aria-label="Chọn tập"></div>
+      <article class="sheet" id="theory-content" aria-live="polite"></article>
+    </section>
+
+    <section id="panel-practice" class="panel" role="tabpanel" aria-labelledby="tab-practice" hidden>
+      <h2>Luyện tập phân loại</h2>
+      <div class="sheet empty" id="practice-locked" hidden>
+        <p>Đang có bài kiểm tra chưa nộp nên lời giải được ẩn. Nộp hoặc hủy bài để luyện tập tiếp.</p>
+      </div>
+      <div id="practice-body">
+      <div class="progress-list" id="progress-list"></div>
+      <div class="filters">
+        <label>Tập <select id="filter-part"></select></label>
+        <label>Dạng bài <select id="filter-type"></select></label>
+        <label>Độ khó <select id="filter-level"></select></label>
+        <label>Trạng thái <select id="filter-status"></select></label>
+        <label class="grow">Tìm kiếm
+          <input type="search" id="filter-search" placeholder="Từ khóa hoặc số câu" />
+        </label>
+      </div>
+      <div class="toolbar">
+        <p class="muted" id="question-count" aria-live="polite"></p>
+        <div class="toolbar-actions">
+          <button type="button" class="btn" id="filter-reset">Xóa bộ lọc</button>
+          <button type="button" class="btn" id="practice-formula">Bảng công thức</button>
+        </div>
+      </div>
+      <p class="warning" id="storage-warning" hidden>Trình duyệt đang chặn lưu trữ, tiến độ và ghi chú sẽ mất khi tải lại trang.</p>
+      <div id="practice-list"></div>
+      <button type="button" class="btn more" id="load-more" hidden>Hiện thêm câu hỏi</button>
+      </div>
+    </section>
+
+    <section id="panel-exam" class="panel" role="tabpanel" aria-labelledby="tab-exam" hidden>
+      <h2>Phòng Kiểm tra</h2>
+      <div id="exam-setup">
+        <div class="sheet">
+          <div class="filters">
+            <label>Số câu
+              <select id="exam-size">
+                <option value="5">5 câu</option><option value="10">10 câu</option><option value="15">15 câu</option>
+              </select>
+            </label>
+            <label>Thời gian
+              <select id="exam-time">
+                <option value="15">15 phút</option><option value="30" selected>30 phút</option>
+                <option value="45">45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option>
+              </select>
+            </label>
+            <label>Độ khó <select id="exam-level"></select></label>
+          </div>
+          <fieldset id="exam-parts"><legend>Phạm vi</legend></fieldset>
+          <p class="muted" id="exam-info" aria-live="polite"></p>
+          <button type="button" class="btn primary" id="exam-start">Bắt đầu làm bài</button>
+        </div>
+        <h2>Lịch sử kiểm tra</h2>
+        <div class="sheet" id="exam-history"></div>
+      </div>
+      <div id="exam-run" hidden>
+        <div class="exam-bar">
+          <div class="exam-bar-top">
+            <strong id="exam-status" aria-live="polite"></strong>
+            <div class="toolbar-actions" id="exam-actions"></div>
+          </div>
+          <nav class="exam-nav" id="exam-nav" aria-label="Danh sách câu hỏi"></nav>
+        </div>
+        <div class="sheet card" id="exam-result" hidden></div>
+        <div id="exam-questions"></div>
+      </div>
+    </section>
   </main>
-  <script src="./script.js"></script>
+
+  <dialog id="formula-dialog" aria-labelledby="formula-title">
+    <div class="dialog-head">
+      <h2 id="formula-title">Bảng công thức đạo hàm</h2>
+      <button type="button" class="btn" id="formula-close">Đóng</button>
+    </div>
+    <div class="dialog-body">
+      <h3>Quy tắc tính</h3>
+      <ul class="formulas">
+        <li>$(u \pm v)' = u' \pm v'$</li>
+        <li>$(uv)' = u'v + uv'$</li>
+        <li>$\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2},\ v \ne 0$</li>
+        <li>$\big(f(u)\big)' = f'(u)\cdot u'$</li>
+      </ul>
+      <h3>Hàm số cơ bản</h3>
+      <ul class="formulas">
+        <li>$(x^\alpha)' = \alpha x^{\alpha-1}$</li>
+        <li>$(e^x)' = e^x$</li>
+        <li>$(a^x)' = a^x \ln a$</li>
+        <li>$(\ln |x|)' = \dfrac{1}{x}$</li>
+        <li>$(\log_a x)' = \dfrac{1}{x \ln a}$</li>
+        <li>$(\sin x)' = \cos x$</li>
+        <li>$(\cos x)' = -\sin x$</li>
+        <li>$(\tan x)' = \dfrac{1}{\cos^2 x}$</li>
+        <li>$(\cot x)' = -\dfrac{1}{\sin^2 x}$</li>
+        <li>$(\arcsin x)' = \dfrac{1}{\sqrt{1-x^2}}$</li>
+        <li>$(\arccos x)' = -\dfrac{1}{\sqrt{1-x^2}}$</li>
+        <li>$(\arctan x)' = \dfrac{1}{1+x^2}$</li>
+      </ul>
+      <h3>Vi phân và đạo hàm cấp cao</h3>
+      <ul class="formulas">
+        <li>$df = f'(x)\,dx$</li>
+        <li>$(uv)^{(n)} = \displaystyle\sum_{k=0}^{n} C_n^k\, u^{(k)} v^{(n-k)}$</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <noscript><p class="wrap">Trang web cần bật JavaScript để hoạt động.</p></noscript>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="./data-p1.js"></script>
+  <script defer src="./data-p2.js"></script>
+  <script defer src="./data-p3.js"></script>
+  <script defer src="./data-p4.js"></script>
+  <script defer src="./data-p5.js"></script>
+  <script defer src="./script.js"></script>
 </body>
 </html>
