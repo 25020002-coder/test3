@@ -418,7 +418,7 @@ window.GT1_DATA.questions.push(
     typeName: "Dạng 11: Tìm cực trị, tiệm cận và khảo sát hàm số tường minh",
     difficulty: "kha",
     question: "Tính gần đúng $\\sqrt[6]{2}$ với sai số nhỏ hơn $10^{-4}$ bằng phương pháp Newton.",
-    solution: "Xét $f(x)=x^6-2$ trên $(1,2)$, chọn $x_1=1{,}5$, công thức lặp $x_{n+1}=x_n-\\frac{x_n^6-2}{6x_n^5}$.\nTính lần lượt: $x_2\\approx 1{,}2938$; $x_3\\approx 1{,}1701$; $x_4\\approx 1{,}1270$; $x_5\\approx 1{,}1225$; $x_6\\approx 1{,}12246$; $x_7\\approx 1{,}12246$.\nVậy $\\sqrt[6]{2}\\approx 1{,}1225$."
+   solution: "Xét $f(x)=x^6-2$ trên $(1,2)$, chọn $x_1=1{,}5$, công thức lặp $x_{n+1}=x_n-\\frac{x_n^6-2}{6x_n^5}$.\nTính lần lượt: $x_2\\approx 1{,}2939$; $x_3\\approx 1{,}1702$; $x_4\\approx 1{,}1271$; $x_5\\approx 1{,}1225$; $x_6\\approx 1{,}12246$.\nVậy $\\sqrt[6]{2}\\approx 1{,}1225$."
   },
 
   /* ---------- Dạng 12: Câu 163 – Câu 175 (Khá) ---------- */
