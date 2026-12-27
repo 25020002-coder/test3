@@ -1,63 +1,68 @@
-# PLAN.md - Web Học Tập & Kiểm Tra Giải Tích 1 (285 Câu)
+# PLAN.md - Web Học Tập & Kiểm Tra Giải Tích 1 (285 Câu — Bản v2.0)
 
-> **Dành cho AI:** Đọc kỹ file này trước khi làm việc. Chủ dự án chưa biết lập trình, chạy web tĩnh trực tiếp trên GitHub Pages (HTML/CSS/JS thuần, không build).
+> **Dành cho AI:** Đọc kỹ toàn bộ file này trước khi chỉnh sửa code. Chủ dự án là người chưa biết lập trình, chạy web tĩnh trực tiếp trên GitHub Pages (100% HTML/CSS/JS thuần, không cài đặt, không build).
 
-## 1. Mô tả dự án
-- **Tên dự án:** Ôn tập & Kiểm tra Giải Tích 1 (285 câu phân dạng)
-- **Nội dung:** Toàn bộ 5 tập tài liệu Giải Tích 1 (21 dạng bài, 285 câu tự luận có lời giải chi tiết và phần tổng hợp kiến thức trọng tâm).
-- **Phong cách giao diện:** Hiện đại, sạch sẽ, dễ đọc công thức toán, có nút chuyển Sáng/Tối (Light/Dark), hiển thị tốt trên cả máy tính và điện thoại.
+## 1. Mục tiêu bản nâng cấp v2.0
+Biến bộ khung v1.0 thành một **ứng dụng học tập Giải Tích 1 sinh động, trực quan và giàu tương tác** cho đủ 285 câu (21 dạng bài, 5 tập), vẫn giữ nguyên cấu trúc gọn nhẹ không cần backend.
 
-### Tính năng cốt lõi
-1. **Tab Lý thuyết trọng tâm:** Xem tổng hợp kiến thức và bảng công thức theo từng Tập (1–5), có nút mở nhanh cửa sổ tra cứu công thức khi đang làm bài.
-2. **Tab Luyện tập phân loại:**
-   - Lọc đa điều kiện: theo **Tập (1–5)**, **Dạng bài (Dạng 1–21)**, **Độ khó** (`Dễ`, `Trung bình`, `Khá`, `Khó`, `Rất khó`), **Trạng thái** (`Chưa làm`, `Đã hiểu`, `Cần xem lại`, `Đánh dấu sao`) và ô tìm kiếm từ khóa/số câu.
-   - Ẩn/hiện lời giải chi tiết từng câu, có ô ghi chú/nháp cá nhân và thanh tiến độ hoàn thành theo từng tập (lưu bằng `localStorage`).
-3. **Tab Phòng Kiểm tra (Thi thử):**
-   - Tạo đề tùy chọn: chọn số câu (5 / 10 / 15 câu), chọn phạm vi Tập và độ khó (hoặc trộn chuẩn theo tỷ lệ Dễ → Khó), có đồng hồ đếm ngược.
-   - Trong lúc làm bài: ẩn toàn bộ lời giải, có khung nhập đáp án/nháp cho từng câu và bảng điều hướng câu hỏi.
-   - Sau khi nộp bài: mở lời giải chi tiết từng câu để người học tự đối chiếu và chấm mức độ (`Đúng hoàn toàn` / `Làm được một phần` / `Chưa làm được`), tự động tính điểm, thống kê điểm yếu theo Dạng bài và lưu lịch sử kiểm tra vào `localStorage`.
+### Các tab & tính năng cốt lõi v2.0
+1. **Tab Tổng quan (Dashboard):**
+   - Thống kê trực quan: vòng tròn % tiến độ tổng (trên 285 câu), chuỗi ngày học liên tiếp (**Streak**), điểm kinh nghiệm (**XP & Cấp độ**), biểu đồ thanh tiến độ theo từng Tập và 5 độ khó.
+   - **Câu hỏi của ngày (Daily Challenge):** Chọn ngẫu nhiên cố định theo ngày hiện tại để người học làm nhanh kiếm XP.
+   - **Bản đồ 285 câu (Heatmap kiểu LeetCode):** Lưới 285 ô đánh số `1..285` đổi màu theo trạng thái (`Đã hiểu`, `Cần xem lại`, `Đánh dấu sao`, `Chưa làm`), bấm vào ô nhảy thẳng tới câu đó.
+   - **Bảng Huy hiệu (Achievements):** Tự mở khóa theo mốc (10 câu, 50 câu, xong từng Tập, chinh phục câu Rất khó, đạt 8+ điểm thi thử...).
+   - **Sao lưu & Khôi phục tiến độ:** Xuất/Nhập toàn bộ dữ liệu học tập (`localStorage`) dưới dạng file `.json`.
 
----
+2. **Tab Lý thuyết & Flashcard:**
+   - Xem lý thuyết trọng tâm 5 Tập (từ `window.GT1_DATA.parts`).
+   - **Chế độ Flashcard lật thẻ:** Lọc theo Tập, hiệu ứng lật 3D mượt mà (đọc từ `window.GT1_TIPS.flashcards`), đánh dấu "Đã thuộc / Ôn lại", phát âm thanh lật thẻ qua `GT1_AUDIO.playFlip()`.
 
-## 2. Cấu trúc file dự án (đặt ở thư mục gốc)
-- `PLAN.md`, `TASKS.md`, `LOG.md`: Tài liệu quản lý nhóm 3 AI.
-- `index.html`: Cấu trúc giao diện, nhúng KaTeX CDN và nạp các file dữ liệu trước `script.js`.
-- `style.css`: Toàn bộ giao diện (responsive máy tính + điện thoại, hỗ trợ Light/Dark mode).
-- `script.js`: Toàn bộ logic lọc câu hỏi, hiển thị KaTeX, phòng thi bấm giờ, tự chấm và lưu `localStorage`.
-- `data-p1.js` đến `data-p5.js`: 5 file dữ liệu tương ứng Tập 1 đến Tập 5 (tách riêng để nạp dần không bị quá tải).
+3. **Tab Luyện tập phân loại (nâng cấp):**
+   - Bộ lọc đa điều kiện giữ nguyên từ v1.0 (Tập, Dạng bài, 5 Độ khó, Trạng thái, Tìm kiếm không dấu) + thêm lọc nhanh **"Hàng đợi câu hay sai"** (gom các câu `Cần xem lại` và câu từng chấm `< 1đ` trong Phòng Kiểm tra).
+   - **Nút "Gợi ý hướng làm" (Hint):** Đọc mẹo nhận diện & bẫy hay sai của đúng `typeId` từ `window.GT1_TIPS.typeHints` trước khi mở lời giải.
+   - **Chế độ Tập trung (Focus Mode) + Phím tắt:** Chuyển đổi giữa *Xem danh sách* và *Xem từng câu 1* (hỗ trợ phím `←`/`→` chuyển câu, `Space` ẩn/hiện lời giải, `H` xem gợi ý, `S` đánh dấu sao).
+   - **Bảng nháp vẽ tay (Canvas Scratchpad):** Hộp thoại vẽ nháp trực tiếp bằng chuột/cảm ứng (chọn 3 màu bút, tẩy, xóa bảng) mở được ở cả Luyện tập và Phòng Kiểm tra.
 
-### Quy chuẩn cấu trúc dữ liệu bắt buộc (Data Schema)
-Mọi file `data-pX.js` PHẢI đăng ký vào biến toàn cục `window.GT1_DATA` theo đúng khung sau:
-```javascript
-window.GT1_DATA = window.GT1_DATA || { parts: [], questions: [] };
+4. **Tab Phòng Kiểm tra (nâng cấp):**
+   - Giữ toàn bộ tính năng v1.0 + thêm chế độ **"Tạo đề từ các câu yếu"** (lấy ưu tiên từ hàng đợi câu hay sai).
+   - **In đề / Xuất PDF (`window.print()`):** Định dạng `@media print` sạch đẹp, cho phép chọn *Chỉ in đề* hoặc *In kèm lời giải*.
+   - **Âm thanh & Pháo hoa:** Tiếng *tích tắc* ở 10 giây cuối (`GT1_AUDIO.playTick()`), tiếng *chúc mừng* (`GT1_AUDIO.playFanfare()`) + hiệu ứng pháo hoa giấy Canvas khi đạt $\ge 8/10$.
 
-window.GT1_DATA.parts.push({
-  partId: 1, // 1..5
-  title: "Tập 1/5: Đạo hàm cơ bản, Tính khả vi, Vi phân & Đạo hàm cấp cao",
-  theoryHtml: "<h3>1.1 Định nghĩa...</h3><p>Công thức $f'(x_0)=...$</p>"
-});
-
-window.GT1_DATA.questions.push(
-  {
-    id: 1, // 1..285
-    partId: 1, // 1..5
-    typeId: 1, // 1..21
-    typeName: "Dạng 1: Đạo hàm cơ bản và đạo hàm hàm hợp",
-    difficulty: "de", // Chỉ dùng 5 mã: "de" | "trung-binh" | "kha" | "kho" | "rat-kho"
-    question: "Tính đạo hàm của hàm số $f(x)=\\sqrt[3]{x-1}$ trên $\\mathbb{R}$.",
-    solution: "Với $x\\ne 1$, $f'(x)=\\frac{1}{3\\sqrt[3]{(x-1)^2}}$..."
-  }
-);
-```
+5. **Tiện ích toàn trang (Thanh Header):**
+   - **3 Giao diện màu:** Sáng hiện đại (`light`), Tối dịu mắt (`dark`), Giấy ấm (`sepia`).
+   - **Đồng hồ Pomodoro mini:** Hẹn giờ 25 phút học / 5 phút nghỉ ngay trên header, hết giờ kêu chuông (`GT1_AUDIO.playBell()`).
+   - **Bộ điều khiển Âm thanh:** Bật/Tắt SFX và Bật/Tắt tiếng mưa tập trung kèm thanh chỉnh âm lượng (`window.GT1_AUDIO`).
+   - **Bảng công thức mở rộng 5 Tập:** Đọc từ `window.GT1_TIPS.formulaGroups` có ô tìm kiếm công thức nhanh.
 
 ---
 
-## 3. Quy tắc kỹ thuật & Phân vai nhóm AI
-1. **100% HTML/CSS/JS thuần:** Không React/Vue/npm/build. Đường dẫn tương đối `./style.css`, `./script.js`, `./data-p1.js`...
-2. **Hiển thị công thức Toán:** Dùng KaTeX qua CDN (`auto-render` với `$...$` cho inline và `$$...$$` cho block). Trong chuỗi JS phải dùng dấu gạch chéo kép `\\` cho lệnh LaTeX (ví dụ `\\frac{1}{2}`).
-3. **Chống lỗi khi chưa nạp đủ 5 tập:** Nếu file `data-p2.js`..`data-p5.js` chưa có dữ liệu hoặc chưa tạo, web vẫn phải chạy bình thường không báo lỗi.
-4. **Trả về nguyên file hoàn chỉnh:** Không cắt bớt bằng `// ... giữ nguyên`.
-5. **Phân vai nhóm AI:**
-   - **Gemini (Đội trưởng):** Lập kế hoạch, chia việc vào `TASKS.md`, viết lệnh giao việc, kiểm tra/chốt code và rà soát công thức toán.
-   - **Claude (Code & Giao diện):** Xây dựng và nâng cấp `index.html`, `style.css`, `script.js`.
-   - **ChatGPT (Dữ liệu & Soi lỗi):** Hỗ trợ bóc tách dữ liệu từ PDF sang chuẩn `data-pX.js`, rà soát lỗi công thức/OCR và kiểm thử trải nghiệm người dùng.
+## 2. Cấu trúc file dự án (thư mục gốc)
+- `PLAN.md`, `TASKS.md`, `LOG.md`: Hồ sơ điều phối 3 AI.
+- `index.html`, `style.css`, `script.js`: Giao diện và logic chính (do Claude phụ trách).
+- `audio.js`: Bộ âm thanh Web Audio API (do Gemini viết sẵn).
+- `data-p1.js` đến `data-p5.js`: Dữ liệu 285 câu + Lý thuyết 5 Tập (đã hoàn tất).
+- `data-tips.js`: Mẹo 21 dạng bài, 25 Flashcard và Bảng công thức 5 Tập (do ChatGPT tạo).
+
+---
+
+## 3. Hợp đồng dữ liệu & API toàn cục (Contracts)
+1. **`window.GT1_DATA`** (đã có trong `data-p1.js`..`data-p5.js`): `{ parts: [...], questions: [...] }` (285 câu, `id: 1..285`, `difficulty: "de"|"trung-binh"|"kha"|"kho"|"rat-kho"`).
+2. **`window.GT1_TIPS`** (trong `data-tips.js` — cần phòng vệ nếu file chưa nạp):
+   - `typeHints[typeId]` → `{ method, trap }`
+   - `flashcards` → `[{ id, partId, category, front, back }, ...]`
+   - `formulaGroups` → `[{ title, items: [...] }, ...]`
+3. **`window.GT1_AUDIO`** (trong `audio.js` — cần gọi an toàn kiểu `window.GT1_AUDIO?.playSuccess()`):
+   - Điều khiển: `isEnabled()`, `toggle()`, `isRainPlaying()`, `toggleRain()`, `getRainVolume()`, `setRainVolume(v)`
+   - Hiệu ứng: `playClick()`, `playFlip()`, `playHint()`, `playSuccess()`, `playTick()`, `playBell()`, `playFanfare()`
+
+---
+
+## 4. Quy tắc kỹ thuật & Phân vai nhóm AI
+1. **100% HTML/CSS/JS thuần:** Không framework, không npm/build. Đường dẫn tương đối `./...` chuẩn GitHub Pages.
+2. **Thứ tự nạp script trong `index.html`:** KaTeX + auto-render → `audio.js` → `data-p1.js`..`data-p5.js` → `data-tips.js` → `script.js`.
+3. **Hiển thị Toán an toàn:** Dùng KaTeX (`$...$` và `$$...$$`), luôn dùng `textContent` cho nội dung câu hỏi/lời giải để tránh lỗi dấu `< >`, bọc cuộn ngang cho công thức dài.
+4. **Xuất nguyên file hoàn chỉnh:** Không cắt bớt code bằng `// ... giữ nguyên`.
+5. **Phân vai:**
+   - **Gemini (Đội trưởng):** Thiết kế kiến trúc, viết `audio.js`, duyệt báo cáo & dữ liệu, chốt bản cuối.
+   - **ChatGPT (Kiểm thử & Nội dung):** Soi lỗi 285 câu, biên soạn `data-tips.js` và góp ý UX.
+   - **Claude (Code & Giao diện):** Nâng cấp `index.html`, `style.css`, `script.js` lên bản v2.0 đẹp mắt, mượt trên cả máy tính và điện thoại.
