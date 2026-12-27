@@ -468,7 +468,7 @@ window.GT1_DATA.questions.push(
     typeId: 21,
     typeName: "Dạng 21: Các bất đẳng thức tổng hợp và nâng cao",
     difficulty: "rat-kho",
-    question: "Với giả thiết Câu 283, nếu $|f(x)|\\le 1$ trên $(-1,1)$ thì $m_k(J)\\le\\frac{2^{\\frac{k(k+1)}{2}}k^k}{\\lambda^k}$ với mọi $k\\in\\mathbb{N}^*$.",
+    question: "Cho $f\\in C^\\infty(-1,1)$ thỏa $|f(x)|\\le 1$ trên $(-1,1)$. Với mọi khoảng $J\\subset(-1,1)$ độ dài $\\lambda$, đặt $m_k(J)=\\inf_{x\\in J}|f^{(k)}(x)|$. Chứng minh $m_k(J)\\le\\frac{2^{\\frac{k(k+1)}{2}}k^k}{\\lambda^k}$ với mọi $k\\in\\mathbb{N}^*$.",
     solution: "Chứng minh bằng quy nạp theo $k$: với $k=1$ chia $J$ theo Câu 283 với $\\lambda_2\\to\\lambda$ được $m_1(J)\\le\\frac{2}{\\lambda}$.\nBước quy nạp từ $k-1$ lên $k$: áp dụng Câu 283 với phép chia $\\lambda_1=\\lambda_3=\\frac{(k-1)\\lambda}{2k}$ và $\\lambda_2=\\frac{\\lambda}{k}$ (tương ứng $\\lambda_1=\\lambda_3=\\frac{k\\lambda}{2(k+1)}, \\lambda_2=\\frac{\\lambda}{k+1}$ khi đi từ $k$ lên $k+1$) suy ra đpcm."
   },
   {
