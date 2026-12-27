@@ -229,8 +229,8 @@ window.GT1_DATA.questions.push(
     typeId: 6,
     typeName: "Dạng 6: Ứng dụng Taylor - Maclaurin tính giới hạn, tìm tham số & tính gần đúng",
     difficulty: "trung-binh",
-    question: "Chứng minh công thức xấp xỉ $\\sqrt{1+x}\\approx 1+\\frac{1}{2}x-\\frac{1}{8}x^2$ có sai số nhỏ hơn $\\frac{1}{2}|x|^3$ khi $|x|<\\frac{1}{2}$.",
-    solution: "Phần dư Lagrange cấp 3 có trị tuyệt đối là $|R_2(x)|=\\frac{|x|^3}{16(1+\\theta x)^{5/2}}$ ($0<\\theta<1$).\nKhi $|x|<\\frac{1}{2}$ thì $1+\\theta x>\\frac{1}{2}$, nên sai số $<\\frac{|x|^3}{16(1/2)^{5/2}}=\\frac{\\sqrt{2}}{4}|x|^3<\\frac{1}{2}|x|^3$."
+    question: "Chứng minh công thức xấp xỉ $\\sqrt{1+x}\\approx 1+\\frac{1}{2}x-\\frac{1}{8}x^2$ có sai số nhỏ hơn $\\frac{1}{2}|x|^3$ khi $0<|x|<\\frac{1}{2}$.",
+    solution: "Phần dư Lagrange cấp 3 có trị tuyệt đối là $|R_2(x)|=\\frac{|x|^3}{16(1+\\theta x)^{5/2}}$ ($0<\\theta<1$).\nKhi $0<|x|<\\frac{1}{2}$ thì $1+\\theta x>\\frac{1}{2}$, nên sai số $<\\frac{|x|^3}{16(1/2)^{5/2}}=\\frac{\\sqrt{2}}{4}|x|^3<\\frac{1}{2}|x|^3$."
   },
   {
     id: 83,
