@@ -28,7 +28,7 @@ window.GT1_DATA.parts.push({
     "</ul>" +
     "<h3>1.3 Phương pháp Newton và hệ tọa độ cực</h3>" +
     "<ul>" +
-    "<li><strong>Phương pháp Newton (tiếp tuyến):</strong> Tìm nghiệm gần đúng của $f(x)=0$ trên $(a,b)$ khi $f(a)f(b)<0$ và $f',f''$ không đổi dấu: $$x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}, \\quad \\text{sai số ước lượng: } |x_{n+1}-x_n|.$$</li>" +
+    "<li><strong>Phương pháp Newton (tiếp tuyến):</strong> Tìm nghiệm gần đúng của $f(x)=0$ trên $(a,b)$ khi $f(a)f(b)<0$ và $f',f''$ không đổi dấu: $$x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}$$Độ chênh hai bước lặp (dùng kiểm tra mức độ hội tụ): $|x_{n+1}-x_n|$.</li>" +
     "<li><strong>Hệ tọa độ cực:</strong> $x=r\\cos\\varphi,\\ y=r\\sin\\varphi$; $r=\\sqrt{x^2+y^2},\\ \\tan\\varphi=\\dfrac{y}{x}$.<br>" +
     "• $r(-\\varphi)=r(\\varphi) \\Rightarrow$ đối xứng qua $Ox$;<br>" +
     "• $r(-\\varphi)=-r(\\varphi) \\Rightarrow$ đối xứng qua $Oy$;<br>" +
