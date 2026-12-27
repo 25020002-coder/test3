@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn tập & Kiểm tra Giải Tích 1</title>
+  <title>Giải Tích 1 v2.0 — Ôn tập, Flashcard & Phòng thi 285 câu</title>
   <script>
-    /* Đặt giao diện Sáng/Tối trước khi vẽ trang để không bị nháy màu */
+    /* Áp dụng giao diện Sáng / Tối / Giấy ấm trước khi vẽ trang để không nháy màu */
     (function () {
       var t = null;
       try { t = localStorage.getItem("gt1-theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") {
+      if (t !== "light" && t !== "dark" && t !== "sepia") {
         t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       document.documentElement.setAttribute("data-theme", t);
@@ -17,97 +17,394 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Literata:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:wght@600;700&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
   <header class="site-header">
-    <div class="wrap header-row">
-      <div>
-        <h1>Giải Tích 1</h1>
-        <p class="subtitle">Ôn tập và kiểm tra 285 câu theo 21 dạng bài</p>
+    <div class="wrap header-top">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">∫</div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Giải Tích 1</h1>
+            <span class="version-pill">v2.0</span>
+          </div>
+          <p class="subtitle">285 câu phân dạng • 21 chuyên đề • Flashcard &amp; Phòng thi tự chấm</p>
+        </div>
       </div>
-      <div class="header-actions">
-        <button type="button" class="btn" id="formula-btn" aria-haspopup="dialog">Bảng công thức</button>
-        <button type="button" class="btn" id="theme-btn">Chế độ tối</button>
+
+      <div class="header-tools">
+        <!-- Pomodoro mini -->
+        <div class="tool-group pomo-box" aria-label="Đồng hồ Pomodoro">
+          <button type="button" class="tool-chip" id="pomo-mode" title="Đổi chế độ Học 25p / Nghỉ 5p">Học</button>
+          <span class="pomo-time" id="pomo-display">25:00</span>
+          <button type="button" class="icon-btn" id="pomo-toggle" title="Bắt đầu / Tạm dừng Pomodoro" aria-label="Bắt đầu Pomodoro">▶</button>
+          <button type="button" class="icon-btn" id="pomo-reset" title="Đặt lại Pomodoro" aria-label="Đặt lại Pomodoro">↺</button>
+        </div>
+
+        <!-- Âm thanh & tiếng mưa -->
+        <div class="tool-group audio-box" aria-label="Điều khiển âm thanh">
+          <button type="button" class="icon-btn" id="sfx-toggle" title="Bật / Tắt âm thanh hiệu ứng" aria-pressed="true">🔊</button>
+          <button type="button" class="icon-btn" id="rain-toggle" title="Bật / Tắt tiếng mưa tập trung" aria-pressed="false">🌧️</button>
+          <input type="range" id="rain-volume" min="5" max="100" value="25" aria-label="Âm lượng tiếng mưa" title="Âm lượng tiếng mưa" />
+        </div>
+
+        <!-- Tiện ích nhanh -->
+        <div class="tool-group quick-box">
+          <button type="button" class="btn btn-sm" id="scratchpad-btn" aria-haspopup="dialog" title="Mở bảng nháp vẽ tay">✏️ Nháp</button>
+          <button type="button" class="btn btn-sm" id="formula-btn" aria-haspopup="dialog" title="Mở bảng công thức 5 tập">📐 Công thức</button>
+        </div>
+
+        <!-- 3 giao diện màu -->
+        <div class="theme-switcher" role="group" aria-label="Chọn giao diện màu">
+          <button type="button" class="theme-opt" data-theme-set="light" title="Giao diện Sáng hiện đại">☀️</button>
+          <button type="button" class="theme-opt" data-theme-set="sepia" title="Giao diện Giấy ấm">📜</button>
+          <button type="button" class="theme-opt" data-theme-set="dark" title="Giao diện Tối dịu mắt">🌙</button>
+        </div>
       </div>
     </div>
+
     <nav class="wrap tabs" role="tablist" aria-label="Chức năng chính">
-      <button type="button" role="tab" id="tab-theory" data-tab="theory" aria-controls="panel-theory">Lý thuyết</button>
-      <button type="button" role="tab" id="tab-practice" data-tab="practice" aria-controls="panel-practice">Luyện tập</button>
-      <button type="button" role="tab" id="tab-exam" data-tab="exam" aria-controls="panel-exam">Phòng Kiểm tra</button>
+      <button type="button" role="tab" id="tab-dashboard" data-tab="dashboard" aria-controls="panel-dashboard">
+        <span class="tab-ico" aria-hidden="true">📊</span> Tổng quan
+      </button>
+      <button type="button" role="tab" id="tab-theory" data-tab="theory" aria-controls="panel-theory">
+        <span class="tab-ico" aria-hidden="true">📚</span> Lý thuyết &amp; Flashcard
+      </button>
+      <button type="button" role="tab" id="tab-practice" data-tab="practice" aria-controls="panel-practice">
+        <span class="tab-ico" aria-hidden="true">🎯</span> Luyện tập
+      </button>
+      <button type="button" role="tab" id="tab-exam" data-tab="exam" aria-controls="panel-exam">
+        <span class="tab-ico" aria-hidden="true">⏱️</span> Phòng Kiểm tra
+      </button>
     </nav>
   </header>
 
   <main class="wrap">
-    <section id="panel-theory" class="panel" role="tabpanel" aria-labelledby="tab-theory">
-      <h2>Lý thuyết trọng tâm</h2>
-      <div class="chips" id="part-chips" aria-label="Chọn tập"></div>
-      <article class="sheet" id="theory-content" aria-live="polite"></article>
-    </section>
+    <p class="warning" id="storage-warning" hidden>
+      Trình duyệt đang chặn lưu trữ cục bộ (localStorage), tiến độ và ghi chú có thể mất khi tải lại trang.
+    </p>
 
-    <section id="panel-practice" class="panel" role="tabpanel" aria-labelledby="tab-practice" hidden>
-      <h2>Luyện tập phân loại</h2>
-      <div class="sheet empty" id="practice-locked" hidden>
-        <p>Đang có bài kiểm tra chưa nộp nên lời giải được ẩn. Nộp hoặc hủy bài để luyện tập tiếp.</p>
-      </div>
-      <div id="practice-body">
-      <div class="progress-list" id="progress-list"></div>
-      <div class="filters">
-        <label>Tập <select id="filter-part"></select></label>
-        <label>Dạng bài <select id="filter-type"></select></label>
-        <label>Độ khó <select id="filter-level"></select></label>
-        <label>Trạng thái <select id="filter-status"></select></label>
-        <label class="grow">Tìm kiếm
-          <input type="search" id="filter-search" placeholder="Từ khóa hoặc số câu" />
-        </label>
-      </div>
-      <div class="toolbar">
-        <p class="muted" id="question-count" aria-live="polite"></p>
-        <div class="toolbar-actions">
-          <button type="button" class="btn" id="filter-reset">Xóa bộ lọc</button>
-          <button type="button" class="btn" id="practice-formula">Bảng công thức</button>
+    <!-- ==================== TAB 1: TỔNG QUAN (DASHBOARD) ==================== -->
+    <section id="panel-dashboard" class="panel" role="tabpanel" aria-labelledby="tab-dashboard">
+      <div class="dash-hero">
+        <!-- Vòng tròn tiến độ -->
+        <div class="sheet ring-card">
+          <div class="ring-wrap">
+            <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+              <circle class="ring-fg" id="dash-ring-fg" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <div class="ring-center">
+              <strong id="dash-percent">0%</strong>
+              <span>Hoàn thành</span>
+            </div>
+          </div>
+          <div class="ring-meta">
+            <h2 class="no-margin">Tiến độ Giải Tích 1</h2>
+            <p class="muted" id="dash-ring-text">Đã hiểu 0 / 285 câu</p>
+            <div class="mini-pills">
+              <span class="mini-pill pill-ok" id="stat-understood">0 Đã hiểu</span>
+              <span class="mini-pill pill-warn" id="stat-review">0 Xem lại</span>
+              <span class="mini-pill pill-star" id="stat-star">0 Gắn sao</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Streak & XP -->
+        <div class="stat-stack">
+          <div class="sheet stat-card">
+            <div class="stat-head">
+              <span class="stat-label">Chuỗi ngày học (Streak)</span>
+              <span class="stat-emoji" aria-hidden="true">🔥</span>
+            </div>
+            <div class="stat-value"><strong id="dash-streak">0</strong> ngày</div>
+            <p class="muted small-text" id="dash-streak-sub">Làm 1 câu hoặc lật Flashcard để giữ chuỗi</p>
+          </div>
+
+          <div class="sheet stat-card">
+            <div class="stat-head">
+              <span class="stat-label">Cấp độ &amp; Kinh nghiệm</span>
+              <span class="level-tag" id="dash-level-badge">Lv.1</span>
+            </div>
+            <div class="stat-value"><strong id="dash-xp">0</strong> XP</div>
+            <p class="muted small-text" id="dash-level-title">Tân binh Giải Tích</p>
+            <div class="xp-track"><div class="xp-fill" id="dash-xp-bar"></div></div>
+          </div>
         </div>
       </div>
-      <p class="warning" id="storage-warning" hidden>Trình duyệt đang chặn lưu trữ, tiến độ và ghi chú sẽ mất khi tải lại trang.</p>
-      <div id="practice-list"></div>
-      <button type="button" class="btn more" id="load-more" hidden>Hiện thêm câu hỏi</button>
+
+      <!-- Câu hỏi của ngày -->
+      <div class="sheet daily-card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">✨ Câu hỏi của ngày</span>
+            <h3 id="daily-title" class="no-margin">Đang tải...</h3>
+          </div>
+          <div class="toolbar-actions">
+            <span class="level" id="daily-level"></span>
+            <button type="button" class="btn primary btn-sm" id="daily-open">Làm ngay →</button>
+          </div>
+        </div>
+        <p class="muted small-text" id="daily-meta"></p>
+        <div class="math-text daily-preview" id="daily-question"></div>
+      </div>
+
+      <!-- Biểu đồ Tập & Độ khó -->
+      <div class="dash-grid-2">
+        <div class="sheet">
+          <h3 class="card-title">Tiến độ theo 5 Tập</h3>
+          <div id="dash-parts-chart" class="bar-list"></div>
+        </div>
+        <div class="sheet">
+          <h3 class="card-title">Phân bố theo 5 Độ khó</h3>
+          <div id="dash-levels-chart" class="bar-list"></div>
+        </div>
+      </div>
+
+      <!-- Thống kê dạng bài yếu -->
+      <div class="sheet">
+        <div class="section-head">
+          <div>
+            <h3 class="card-title no-margin">Phân tích điểm yếu theo Dạng bài</h3>
+            <p class="muted small-text">Tổng hợp từ điểm tự chấm trong Phòng Kiểm tra và trạng thái luyện tập</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="dash-weak-queue-btn">Mở hàng đợi câu hay sai</button>
+        </div>
+        <div id="dash-weak-types"></div>
+      </div>
+
+      <!-- Bản đồ Heatmap 285 câu -->
+      <div class="sheet">
+        <div class="section-head">
+          <div>
+            <h3 class="card-title no-margin">Bản đồ 285 câu (Heatmap)</h3>
+            <p class="muted small-text">Bấm vào bất kỳ ô số nào để nhảy thẳng tới câu đó</p>
+          </div>
+          <div class="heatmap-legend">
+            <span><i class="dot dot-new"></i>Chưa làm</span>
+            <span><i class="dot dot-understood"></i>Đã hiểu</span>
+            <span><i class="dot dot-review"></i>Xem lại</span>
+            <span><i class="dot dot-star"></i>Gắn sao</span>
+          </div>
+        </div>
+        <div class="heatmap-filters" id="heatmap-part-filter"></div>
+        <div class="heatmap-grid" id="heatmap-grid" aria-label="Bản đồ trạng thái câu hỏi"></div>
+      </div>
+
+      <!-- Huy hiệu & Sao lưu -->
+      <div class="dash-grid-2">
+        <div class="sheet">
+          <h3 class="card-title">Bảng Huy hiệu (Achievements)</h3>
+          <div class="badge-grid" id="dash-badges"></div>
+        </div>
+
+        <div class="sheet backup-card">
+          <h3 class="card-title">Sao lưu &amp; Khôi phục tiến độ</h3>
+          <p class="muted">
+            Toàn bộ tiến độ 285 câu, ghi chú, Flashcard, chuỗi Streak và lịch sử kiểm tra được lưu trên trình duyệt này.
+            Hãy xuất file <code>.json</code> định kỳ để không mất dữ liệu khi đổi máy.
+          </p>
+          <div class="toolbar-actions">
+            <button type="button" class="btn primary" id="backup-export">⬇️ Xuất file sao lưu (.json)</button>
+            <button type="button" class="btn" id="backup-import-btn">⬆️ Nhập file khôi phục</button>
+            <input type="file" id="backup-import-input" accept=".json,application/json" hidden />
+          </div>
+          <hr class="sep" />
+          <button type="button" class="btn btn-danger btn-sm" id="backup-reset">🗑️ Xóa toàn bộ dữ liệu học tập</button>
+        </div>
       </div>
     </section>
 
+    <!-- ==================== TAB 2: LÝ THUYẾT & FLASHCARD ==================== -->
+    <section id="panel-theory" class="panel" role="tabpanel" aria-labelledby="tab-theory" hidden>
+      <div class="subtab-bar" role="group" aria-label="Chọn chế độ Lý thuyết hoặc Flashcard">
+        <button type="button" class="btn subtab-btn" id="subtab-theory-btn" aria-pressed="true">📖 Lý thuyết trọng tâm</button>
+        <button type="button" class="btn subtab-btn" id="subtab-flash-btn" aria-pressed="false">🧠 Ôn nhanh Flashcard (25 thẻ)</button>
+      </div>
+
+      <!-- Khu vực Lý thuyết -->
+      <div id="view-theory">
+        <div class="chips" id="part-chips" aria-label="Chọn tập lý thuyết"></div>
+        <article class="sheet theory-sheet" id="theory-content" aria-live="polite"></article>
+      </div>
+
+      <!-- Khu vực Flashcard 3D -->
+      <div id="view-flashcards" hidden>
+        <div class="sheet flash-controls">
+          <div class="chips" id="flash-part-chips" aria-label="Lọc Flashcard theo tập"></div>
+          <div class="toolbar">
+            <p class="muted" id="flash-stats" aria-live="polite"></p>
+            <div class="toolbar-actions">
+              <label class="inline-check">
+                <input type="checkbox" id="flash-only-unlearned" />
+                Chỉ hiện thẻ chưa nhớ
+              </label>
+              <button type="button" class="btn btn-sm" id="flash-shuffle">🔀 Trộn thẻ</button>
+              <button type="button" class="btn btn-sm" id="flash-reset">↺ Đặt lại</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="flash-stage-wrap">
+          <div class="flash-stage" id="flash-card" tabindex="0" role="button" aria-label="Bấm để lật thẻ Flashcard">
+            <div class="flash-inner" id="flash-inner">
+              <div class="flash-face flash-front sheet">
+                <div class="flash-meta">
+                  <span class="level level-trung-binh" id="flash-badge">Tập 1</span>
+                  <span class="muted small-text" id="flash-pos">Thẻ 1 / 25</span>
+                </div>
+                <div class="flash-body math-text" id="flash-front-text"></div>
+                <p class="muted small-text flash-tip">Chạm hoặc bấm thẻ để lật xem đáp án ↻</p>
+              </div>
+              <div class="flash-face flash-back sheet">
+                <div class="flash-meta">
+                  <span class="level level-de">Đáp án / Ghi nhớ</span>
+                  <span class="muted small-text" id="flash-status-tag"></span>
+                </div>
+                <div class="flash-body math-text" id="flash-back-text"></div>
+                <p class="muted small-text flash-tip">Bấm lại để úp thẻ ↺</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flash-actions">
+            <button type="button" class="btn" id="flash-prev">← Thẻ trước</button>
+            <button type="button" class="btn btn-warn" id="flash-mark-unlearned">🔁 Chưa nhớ (Ôn lại)</button>
+            <button type="button" class="btn btn-ok" id="flash-mark-learned">✅ Đã nhớ</button>
+            <button type="button" class="btn" id="flash-next">Thẻ sau →</button>
+          </div>
+        </div>
+
+        <div class="sheet empty" id="flash-empty" hidden>
+          <p>Bạn đã thuộc hết tất cả thẻ trong bộ lọc này! 🎉</p>
+          <button type="button" class="btn primary" id="flash-show-all">Xem lại toàn bộ thẻ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LUYỆN TẬP PHÂN LOẠI ==================== -->
+    <section id="panel-practice" class="panel" role="tabpanel" aria-labelledby="tab-practice" hidden>
+      <div class="section-head">
+        <h2 class="no-margin">Luyện tập phân loại</h2>
+        <div class="toolbar-actions">
+          <div class="mode-switch" role="group" aria-label="Chế độ xem câu hỏi">
+            <button type="button" class="btn btn-sm" id="mode-list-btn" aria-pressed="true">📋 Danh sách</button>
+            <button type="button" class="btn btn-sm" id="mode-focus-btn" aria-pressed="false">🎯 Tập trung</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet empty lock-banner" id="practice-locked" hidden>
+        <h3>🔒 Đang trong giờ Kiểm tra</h3>
+        <p>Bạn đang có bài kiểm tra chưa nộp nên toàn bộ lời giải, gợi ý và bẫy hay sai tạm thời được ẩn. Hãy nộp hoặc hủy bài ở Phòng Kiểm tra để tiếp tục luyện tập.</p>
+        <button type="button" class="btn primary" id="go-back-exam">Quay lại bài kiểm tra</button>
+      </div>
+
+      <div id="practice-body">
+        <div class="progress-list" id="progress-list"></div>
+
+        <div class="sheet filter-box">
+          <div class="filters">
+            <label>Tập <select id="filter-part"></select></label>
+            <label>Dạng bài <select id="filter-type"></select></label>
+            <label>Độ khó <select id="filter-level"></select></label>
+            <label>Trạng thái <select id="filter-status"></select></label>
+            <label class="grow">Tìm kiếm
+              <input type="search" id="filter-search" placeholder="Nhập từ khóa không dấu hoặc số câu (vd: 82, dao ham, taylor)" />
+            </label>
+          </div>
+          <div class="toolbar">
+            <p class="muted" id="question-count" aria-live="polite"></p>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-sm btn-warn" id="filter-weak-btn">🔥 Hàng đợi câu hay sai (<span id="weak-count-badge">0</span>)</button>
+              <button type="button" class="btn btn-sm" id="filter-reset">Xóa bộ lọc</button>
+              <button type="button" class="btn btn-sm" id="practice-scratch">✏️ Bảng nháp</button>
+              <button type="button" class="btn btn-sm" id="practice-formula">📐 Công thức</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chế độ Danh sách -->
+        <div id="practice-list-wrap">
+          <div id="practice-list"></div>
+          <button type="button" class="btn more" id="load-more" hidden>Hiện thêm câu hỏi</button>
+        </div>
+
+        <!-- Chế độ Tập trung (Focus Mode) -->
+        <div id="practice-focus-wrap" hidden>
+          <div class="sheet focus-bar">
+            <button type="button" class="btn btn-sm" id="focus-prev">← Câu trước</button>
+            <strong id="focus-counter">Câu 1 / 1</strong>
+            <button type="button" class="btn btn-sm" id="focus-next">Câu sau →</button>
+          </div>
+          <div id="focus-card-slot"></div>
+          <p class="muted small-text shortcut-bar">
+            Phím tắt: <kbd>←</kbd> / <kbd>→</kbd> chuyển câu • <kbd>Space</kbd> ẩn/hiện lời giải • <kbd>H</kbd> gợi ý • <kbd>T</kbd> bẫy hay sai • <kbd>S</kbd> gắn sao
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PHÒNG KIỂM TRA ==================== -->
     <section id="panel-exam" class="panel" role="tabpanel" aria-labelledby="tab-exam" hidden>
-      <h2>Phòng Kiểm tra</h2>
+      <div class="section-head">
+        <h2 class="no-margin">Phòng Kiểm tra</h2>
+      </div>
+
       <div id="exam-setup">
         <div class="sheet">
+          <div class="exam-mode-tabs" role="group" aria-label="Nguồn tạo đề">
+            <button type="button" class="btn" id="exam-source-standard" aria-pressed="true">📝 Đề chuẩn theo Tập</button>
+            <button type="button" class="btn" id="exam-source-weak" aria-pressed="false">🔥 Đề ôn câu yếu (<span id="exam-weak-count">0</span>)</button>
+          </div>
+
           <div class="filters">
             <label>Số câu
               <select id="exam-size">
-                <option value="5">5 câu</option><option value="10">10 câu</option><option value="15">15 câu</option>
+                <option value="5">5 câu</option>
+                <option value="10">10 câu</option>
+                <option value="15">15 câu</option>
               </select>
             </label>
             <label>Thời gian
               <select id="exam-time">
-                <option value="15">15 phút</option><option value="30" selected>30 phút</option>
-                <option value="45">45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option>
+                <option value="15">15 phút</option>
+                <option value="30" selected>30 phút</option>
+                <option value="45">45 phút</option>
+                <option value="60">60 phút</option>
+                <option value="90">90 phút</option>
               </select>
             </label>
             <label>Độ khó <select id="exam-level"></select></label>
           </div>
-          <fieldset id="exam-parts"><legend>Phạm vi</legend></fieldset>
+
+          <fieldset id="exam-parts"><legend>Phạm vi kiến thức</legend></fieldset>
           <p class="muted" id="exam-info" aria-live="polite"></p>
-          <button type="button" class="btn primary" id="exam-start">Bắt đầu làm bài</button>
+          <div class="toolbar-actions">
+            <button type="button" class="btn primary" id="exam-start">🚀 Bắt đầu làm bài</button>
+          </div>
         </div>
+
         <h2>Lịch sử kiểm tra</h2>
         <div class="sheet" id="exam-history"></div>
       </div>
+
       <div id="exam-run" hidden>
         <div class="exam-bar">
           <div class="exam-bar-top">
             <strong id="exam-status" aria-live="polite"></strong>
             <div class="toolbar-actions" id="exam-actions"></div>
           </div>
-          <nav class="exam-nav" id="exam-nav" aria-label="Danh sách câu hỏi"></nav>
+          <nav class="exam-nav" id="exam-nav" aria-label="Danh sách câu hỏi kiểm tra"></nav>
+        </div>
+        <div class="print-header" aria-hidden="true">
+          <h2 id="print-title">ĐỀ KIỂM TRA GIẢI TÍCH 1</h2>
+          <p id="print-subtitle"></p>
         </div>
         <div class="sheet card" id="exam-result" hidden></div>
         <div id="exam-questions"></div>
@@ -115,51 +412,77 @@
     </section>
   </main>
 
+  <!-- ==================== HỘP THOẠI BẢNG CÔNG THỨC 5 TẬP ==================== -->
   <dialog id="formula-dialog" aria-labelledby="formula-title">
     <div class="dialog-head">
-      <h2 id="formula-title">Bảng công thức đạo hàm</h2>
-      <button type="button" class="btn" id="formula-close">Đóng</button>
+      <div>
+        <h2 id="formula-title">Bảng công thức Giải Tích 1 (5 Tập)</h2>
+        <p class="muted small-text no-margin">Tìm kiếm không dấu • Bấm Esc để đóng</p>
+      </div>
+      <button type="button" class="btn btn-sm" id="formula-close">Đóng ✕</button>
     </div>
-    <div class="dialog-body">
-      <h3>Quy tắc tính</h3>
-      <ul class="formulas">
-        <li>$(u \pm v)' = u' \pm v'$</li>
-        <li>$(uv)' = u'v + uv'$</li>
-        <li>$\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2},\ v \ne 0$</li>
-        <li>$\big(f(u)\big)' = f'(u)\cdot u'$</li>
-      </ul>
-      <h3>Hàm số cơ bản</h3>
-      <ul class="formulas">
-        <li>$(x^\alpha)' = \alpha x^{\alpha-1}$</li>
-        <li>$(e^x)' = e^x$</li>
-        <li>$(a^x)' = a^x \ln a$</li>
-        <li>$(\ln |x|)' = \dfrac{1}{x}$</li>
-        <li>$(\log_a x)' = \dfrac{1}{x \ln a}$</li>
-        <li>$(\sin x)' = \cos x$</li>
-        <li>$(\cos x)' = -\sin x$</li>
-        <li>$(\tan x)' = \dfrac{1}{\cos^2 x}$</li>
-        <li>$(\cot x)' = -\dfrac{1}{\sin^2 x}$</li>
-        <li>$(\arcsin x)' = \dfrac{1}{\sqrt{1-x^2}}$</li>
-        <li>$(\arccos x)' = -\dfrac{1}{\sqrt{1-x^2}}$</li>
-        <li>$(\arctan x)' = \dfrac{1}{1+x^2}$</li>
-      </ul>
-      <h3>Vi phân và đạo hàm cấp cao</h3>
-      <ul class="formulas">
-        <li>$df = f'(x)\,dx$</li>
-        <li>$(uv)^{(n)} = \displaystyle\sum_{k=0}^{n} C_n^k\, u^{(k)} v^{(n-k)}$</li>
-      </ul>
+    <div class="dialog-search">
+      <input type="search" id="formula-search" placeholder="Tìm công thức (vd: leibniz, maclaurin, rolle, cauchy, tiem can...)" />
+    </div>
+    <div class="dialog-body" id="formula-body"></div>
+  </dialog>
+
+  <!-- ==================== HỘP THOẠI BẢNG NHÁP VẼ TAY ==================== -->
+  <dialog id="scratchpad-dialog" class="dialog-wide" aria-labelledby="scratch-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="scratch-title">Bảng nháp vẽ tay</h2>
+        <p class="muted small-text no-margin">Hỗ trợ chuột, cảm ứng &amp; bút vẽ</p>
+      </div>
+      <button type="button" class="btn btn-sm" id="scratch-close">Đóng ✕</button>
+    </div>
+    <div class="scratch-toolbar">
+      <div class="scratch-colors" role="group" aria-label="Chọn màu bút">
+        <button type="button" class="color-dot active" data-color="ink" title="Màu mực chính"></button>
+        <button type="button" class="color-dot" data-color="#2563eb" style="background:#2563eb" title="Xanh dương"></button>
+        <button type="button" class="color-dot" data-color="#dc2626" style="background:#dc2626" title="Đỏ nhấn"></button>
+      </div>
+      <div class="toolbar-actions">
+        <label class="inline-range">Nét <input type="range" id="scratch-size" min="2" max="10" value="3" /></label>
+        <button type="button" class="btn btn-sm" id="scratch-eraser" aria-pressed="false">🧽 Tẩy</button>
+        <button type="button" class="btn btn-sm" id="scratch-undo">↩️ Hoàn tác</button>
+        <button type="button" class="btn btn-sm btn-danger" id="scratch-clear">🗑️ Xóa bảng</button>
+      </div>
+    </div>
+    <div class="scratch-wrap">
+      <canvas id="scratch-canvas"></canvas>
     </div>
   </dialog>
+
+  <!-- ==================== HỘP THOẠI IN ĐỀ / XUẤT PDF ==================== -->
+  <dialog id="print-dialog" class="dialog-sm" aria-labelledby="print-dialog-title">
+    <div class="dialog-head">
+      <h2 id="print-dialog-title">In đề / Xuất PDF</h2>
+      <button type="button" class="btn btn-sm" id="print-close">Đóng ✕</button>
+    </div>
+    <div class="dialog-body">
+      <p class="muted">Chọn định dạng bản in (trong cửa sổ in của trình duyệt, chọn máy in <strong>Save as PDF</strong> để lưu thành file PDF).</p>
+      <div class="print-choices">
+        <button type="button" class="btn primary" id="print-questions-only">📄 Chỉ in đề bài (để làm ra giấy)</button>
+        <button type="button" class="btn" id="print-with-solutions">📑 In đề kèm lời giải chi tiết</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast thông báo nổi -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <noscript><p class="wrap">Trang web cần bật JavaScript để hoạt động.</p></noscript>
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="./audio.js"></script>
   <script defer src="./data-p1.js"></script>
   <script defer src="./data-p2.js"></script>
   <script defer src="./data-p3.js"></script>
   <script defer src="./data-p4.js"></script>
   <script defer src="./data-p5.js"></script>
+  <script defer src="./data-tips.js"></script>
   <script defer src="./script.js"></script>
 </body>
 </html>
