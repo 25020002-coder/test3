@@ -1,17 +1,13 @@
 # TASKS.md - Bảng phân công việc
 
-## Đang thực hiện (Vòng 2 - Nạp dữ liệu 285 câu thật)
-- [ ] Bóc tách trọn vẹn Tập 1 (Lý thuyết + Câu 1 đến Câu 60) vào file `data-p1.js`
-- [ ] Sửa lỗi dòng 25 trong `style.css` (`-` thành `*`)
+## Đang thực hiện (Vòng 4 - Lột xác giao diện & tính năng bản v2.0)
+- [ ] Nâng cấp toàn bộ `index.html`, `style.css`, `script.js` lên v2.0 tích hợp `audio.js` và `data-tips.js` — **Giao cho: ChatGPT**
 
 ## Việc sắp tới
-- [ ] Nạp Tập 2 (Lý thuyết + Câu 61–120) vào `data-p2.js`
-- [ ] Nạp Tập 3 (Lý thuyết + Câu 121–185) vào `data-p3.js`
-- [ ] Nạp Tập 4 (Lý thuyết + Câu 186–235) vào `data-p4.js`
-- [ ] Nạp Tập 5 (Lý thuyết + Câu 236–285) vào `data-p5.js`
-- [ ] Nhờ ChatGPT soi lỗi tổng thể (công thức LaTeX, độ khó, trải nghiệm điện thoại)
+- [ ] Nghiệm thu bản v2.0 trên máy tính và điện thoại — **Giao cho: Gemini & Bạn**
+- [ ] Chốt phát hành chính thức v2.0 trên GitHub Pages
 
 ## Đã hoàn thành
-- [x] Khởi tạo kho GitHub `test3` và bật GitHub Pages
-- [x] Chốt kế hoạch `PLAN.md` (285 câu, 21 dạng bài, tách 5 file dữ liệu)
-- [x] Vòng 1: Claude hoàn thiện bộ khung `index.html`, `style.css`, `script.js` và `data-p1.js` mẫu; Gemini đã nghiệm thu
+- [x] Vòng 1: Hoàn thiện bộ khung v1.0
+- [x] Vòng 2: Gemini nạp trọn vẹn 285 câu + Lý thuyết 5 tập (`data-p1.js`..`data-p5.js`)
+- [x] Vòng 3: ChatGPT kiểm thử đủ 285 câu, biên soạn `data-tips.js` & đề xuất 4 cải tiến UX; Gemini viết `audio.js`, cập nhật `PLAN.md` v2.0 và sửa xong 4 lỗi nhỏ (Câu 82, 162, 284, Lý thuyết 1.3)
